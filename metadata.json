@@ -1,0 +1,6 @@
+{
+  "name": "PropelTech",
+  "description": "Intelligent lifting, automation and robotic solutions engineered for modern industry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
