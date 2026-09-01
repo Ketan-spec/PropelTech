@@ -1,9 +1,7 @@
 export type Page = 
   | 'home' 
   | 'solutions' 
-  | 'industries' 
-  | 'technology' 
-  | 'projects' 
+  | 'engineering' 
   | 'about' 
   | 'contact';
 
@@ -16,14 +14,17 @@ export type ProjectStatus =
 
 export interface SolutionItem {
   id: string;
+  code?: string;
   title: string;
+  subtitle?: string;
   category: string;
-  shortDescription: string;
+  tag?: string;
+  shortDescription?: string;
   fullDescription: string;
   iconName: string;
   potentialApplications: string[];
   engineeringConsiderations: string[];
-  keyCapabilities: string[];
+  keyCapabilities?: string[];
   imageUrl: string;
 }
 

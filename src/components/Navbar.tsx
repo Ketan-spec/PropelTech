@@ -26,9 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinks: { label: string; page: Page }[] = [
     { label: 'Home', page: 'home' },
     { label: 'Solutions', page: 'solutions' },
-    { label: 'Industries', page: 'industries' },
-    { label: 'Technology', page: 'technology' },
-    { label: 'Projects', page: 'projects' },
+    { label: 'Engineering', page: 'engineering' },
     { label: 'About', page: 'about' },
     { label: 'Contact', page: 'contact' },
   ];

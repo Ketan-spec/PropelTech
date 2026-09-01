@@ -4,10 +4,9 @@ import { PageHero } from '../components/PageHero';
 import { CTASection } from '../components/CTASection';
 import { SOLUTIONS_DATA } from '../data/solutions';
 import { 
-  ArrowUpCircle, 
-  Boxes, 
-  Bot, 
+  Truck,
   Cpu, 
+  Plane,
   CheckCircle2, 
   Sliders, 
   Layers, 
@@ -28,10 +27,9 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
     : SOLUTIONS_DATA.filter((s) => s.id === activeTab);
 
   const iconMap: Record<string, React.ReactNode> = {
-    ArrowUpCircle: <ArrowUpCircle className="w-6 h-6 text-amber-600" />,
-    Boxes: <Boxes className="w-6 h-6 text-amber-600" />,
-    Bot: <Bot className="w-6 h-6 text-amber-600" />,
-    Cpu: <Cpu className="w-6 h-6 text-amber-600" />
+    Truck: <Truck className="w-6 h-6 text-amber-600" />,
+    Cpu: <Cpu className="w-6 h-6 text-amber-600" />,
+    Plane: <Plane className="w-6 h-6 text-amber-600" />
   };
 
   return (
@@ -39,12 +37,12 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
       {/* 1. PAGE HERO */}
       <PageHero
         category="ENGINEERING SOLUTIONS"
-        title="Industrial Challenges."
-        highlightedTitle="Engineered Solutions."
-        description="PropelTech engineers modular lifting, material handling, robotic assistance, and custom mechatronic automation systems tailored to demanding manufacturing environments."
-        coordinates="SOL.CAT // 4 ARCHITECTURES"
+        title="Industrial Problems."
+        highlightedTitle="Engineered, Not Improvised."
+        description="We design autonomous mobile robots, automation systems, and aerial platforms for the material handling and process problems that slow down manufacturing and logistics floors — engineered around how your plant actually operates, not a generic template."
+        coordinates="SOL.CAT // 3 ENGINEERING AREAS"
         primaryCta={{
-          label: "Discuss Your Requirements",
+          label: "DISCUSS YOUR REQUIREMENTS",
           href: "#contact",
           onClick: () => onNavigate('contact')
         }}
@@ -67,7 +65,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
                   : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'
               }`}
             >
-              All Solutions ({SOLUTIONS_DATA.length})
+              ALL SOLUTIONS (3)
             </button>
             {SOLUTIONS_DATA.map((sol) => (
               <button
@@ -79,7 +77,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'
                 }`}
               >
-                {sol.title}
+                {sol.title.toUpperCase()}
               </button>
             ))}
           </div>
@@ -103,7 +101,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-90 lg:hidden" />
                     <div className="absolute top-4 left-4 font-mono text-xs text-white bg-slate-900/90 px-3 py-1 border border-slate-700">
-                      SOL.0{index + 1} // {sol.category.toUpperCase()}
+                      {sol.code || `SOL.0${index + 1} // ${sol.category.toUpperCase()}`}
                     </div>
                   </div>
 
@@ -112,11 +110,11 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
                     <div>
                       <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-amber-50 border border-amber-200">
-                          {iconMap[sol.iconName]}
+                          {iconMap[sol.iconName] || <Cpu className="w-6 h-6 text-amber-600" />}
                         </div>
                         <div>
                           <span className="font-mono text-xs text-amber-600 uppercase tracking-widest font-bold">
-                            {sol.category}
+                            {sol.subtitle || sol.category}
                           </span>
                           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                             {sol.title}
@@ -170,7 +168,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
                     <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
                         <ShieldCheck className="w-4 h-4 text-amber-600" />
-                        <span>CUSTOMIZABLE INDUSTRIAL MECHATRONICS</span>
+                        <span>{sol.tag || 'ENGINEERING FOCUS'}</span>
                       </div>
 
                       <Button
@@ -179,7 +177,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
                         href="#contact"
                         onClick={() => onNavigate('contact')}
                       >
-                        Inquire About {sol.title}
+                        INQUIRE ABOUT {sol.title.toUpperCase()}
                       </Button>
                     </div>
 
@@ -193,7 +191,61 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. FINAL CTA */}
+      {/* 3. COMPACT FOCUS SECTORS BAND */}
+      <section id="focus-sectors" className="py-12 bg-[#F2F2EF] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="h-[1px] w-6 bg-amber-600 inline-block" />
+            <span className="font-mono text-xs font-bold tracking-[0.2em] text-amber-600 uppercase">
+              SECTOR APPLICATIONS
+            </span>
+            <span className="text-xs font-mono text-slate-400">//</span>
+            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-widest font-mono">
+              FOCUS SECTORS
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white p-5 border border-slate-200">
+              <h4 className="text-sm font-bold text-slate-900 tracking-tight">
+                Automotive & EV Manufacturing
+              </h4>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                Material transport and line-side logistics for assembly plants.
+              </p>
+            </div>
+
+            <div className="bg-white p-5 border border-slate-200">
+              <h4 className="text-sm font-bold text-slate-900 tracking-tight">
+                Warehousing & Intralogistics
+              </h4>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                Pallet, cart, and container movement across warehouse floors.
+              </p>
+            </div>
+
+            <div className="bg-white p-5 border border-slate-200">
+              <h4 className="text-sm font-bold text-slate-900 tracking-tight">
+                Manufacturing & Heavy Engineering
+              </h4>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                Heavy-component transport and process automation.
+              </p>
+            </div>
+
+            <div className="bg-white p-5 border border-slate-200">
+              <h4 className="text-sm font-bold text-slate-900 tracking-tight">
+                Defense & Surveillance
+              </h4>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                Aerial inspection and monitoring platforms.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. FINAL CTA */}
       <CTASection onTalkToEngineer={() => onNavigate('contact')} />
     </div>
   );

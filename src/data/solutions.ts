@@ -2,111 +2,91 @@ import { SolutionItem } from '../types';
 
 export const SOLUTIONS_DATA: SolutionItem[] = [
   {
-    id: 'industrial-lifting',
-    title: 'Industrial Lifting',
-    category: 'Kinematics & Load Control',
-    shortDescription: 'Engineering approaches for controlled lifting and positioning of industrial loads.',
-    fullDescription: 'PropelTech is engineering specialized lifting architectures designed to safely manage high-mass components with millimeter-precision kinematics. By coupling rigid structural mechanics with closed-loop actuation, our approaches aim to reduce mechanical strain, minimize cycle times, and eliminate hazardous manual hoisting risks.',
-    iconName: 'ArrowUpCircle',
+    id: 'amr-agv',
+    code: 'SOL.01 // AUTONOMOUS MATERIAL TRANSPORT',
+    title: 'AMR & AGV Systems',
+    subtitle: 'Autonomous Mobile Robots',
+    category: 'AUTONOMOUS MATERIAL TRANSPORT',
+    tag: 'IN ACTIVE DEVELOPMENT',
+    shortDescription: 'Autonomous ground robots for material transport across production and warehouse floors.',
+    fullDescription: 'Moving carts, pallets, and heavy components across a plant floor manually is slow, inconsistent, and hard on your people. We design autonomous mobile robots that handle that transport on their own — navigating your floor, lifting and carrying real industrial loads, and running shift after shift without manual intervention.',
+    iconName: 'Truck',
     potentialApplications: [
-      'Heavy powertrain and chassis fixture positioning',
-      'Structural sub-assembly manipulation in aerospace and defense',
-      'Die and mold installation in stamping facilities',
-      'Overhead bridge-assisted component staging'
+      'Moving heavy carts and trolleys between production and storage areas',
+      'Line-side replenishment of parts and components during assembly',
+      'Pallet and container transport across warehouse and logistics floors',
+      'Reducing manual pushing, towing, and forklift trips on the shop floor'
     ],
     engineeringConsiderations: [
-      'Dynamic center-of-gravity compensation during asymmetric load transitions',
-      'Multi-stage mechanical fail-safe braking and anti-drop interlocks',
-      'Structural deflection minimization under full rated payload cycles',
-      'Low-inertia actuation mechanisms for responsive human-guided control'
+      'Reliable navigation and obstacle-awareness in spaces shared with people and other equipment',
+      'Battery systems sized for real multi-shift duty cycles, not just a spec-sheet number',
+      'Structural and lifting design built around your actual load geometry and weight, not a generic chassis',
+      'Safety-first design, with people working nearby as the default assumption'
     ],
     keyCapabilities: [
-      'Multi-axis kinetic positioning',
-      'Load-sensing adaptive counterbalance',
-      'Rigid gantry and articulating arm architectures',
-      'Operator-assist force-guided controls'
-    ],
-    imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    id: 'material-handling',
-    title: 'Material Handling',
-    category: 'Intralogistics & Flow',
-    shortDescription: 'Solutions designed to improve the movement and handling of materials within industrial environments.',
-    fullDescription: 'Engineered to optimize material flow between manufacturing cells, our material handling concepts focus on reducing transit bottlenecks, safeguarding sensitive surface finishes, and maintaining continuous operational velocity across high-throughput industrial facilities.',
-    iconName: 'Boxes',
-    potentialApplications: [
-      'Raw material and sheet metal pallet transfer to CNC work centers',
-      'In-process workpiece staging across multi-stage assembly lines',
-      'Coil, cylinder, and roll handling for heavy converting operations',
-      'Finished goods palletization and consolidation buffering'
-    ],
-    engineeringConsiderations: [
-      'Vibration dampening to protect delicate or precision-machined payloads',
-      'Modular track and gantry routing adaptable to varied plant footprints',
-      'Continuous duty-cycle thermal dissipation in electro-mechanical drives',
-      'Seamless mechanical handoff interfaces between automated stations'
-    ],
-    keyCapabilities: [
-      'Synchronized multi-station material transfer',
-      'High-durability continuous duty conveyors & shuttles',
-      'Pneumatic and magnetic load-gripping interfaces',
-      'Integrated buffer and queue management mechanics'
+      '3D LiDAR SLAM Navigation',
+      'Custom Underride Lifting Platforms',
+      'LiFePO4 Multi-Shift Power Architecture',
+      'ISO 3691-4 Mobile Robot Safety'
     ],
     imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80'
   },
   {
-    id: 'robotic-assistance',
-    title: 'Robotic Assistance',
-    category: 'Collaborative Automation',
-    shortDescription: 'Robotic systems designed to support demanding, repetitive and precision-critical operations.',
-    fullDescription: 'Our robotic assistance systems combine high-payload industrial robotics with intuitive operator interfaces. By transferring the physical burden of heavy manipulation from human operators to engineered robotic systems, industrial teams achieve higher consistency, improved ergonomics, and elevated throughput.',
-    iconName: 'Bot',
-    potentialApplications: [
-      'Ergonomic heavy-part insertion during vehicle final assembly',
-      'Repetitive machine loading and unloading in harsh foundry environments',
-      'Precision weldment positioning and continuous re-orientation',
-      'Assisted inspection manipulation for oversized components'
-    ],
-    engineeringConsiderations: [
-      'Real-time force-torque feedback loop execution (<1ms response target)',
-      'Spatial envelope containment and zoned speed regulation',
-      'Intuitive zero-gravity float modes for fine human manual positioning',
-      'High-repeatability kinematic joint calibration'
-    ],
-    keyCapabilities: [
-      'Force-feedback collaborative manipulation',
-      'Heavy-payload articulated arm mechanics',
-      'Precision joint position resolvers and torque sensors',
-      'Intuitive operator hand-guided teach pendants'
-    ],
-    imageUrl: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    id: 'custom-automation',
-    title: 'Custom Automation',
-    category: 'Mechatronics & Systems Integration',
-    shortDescription: 'Application-specific engineering combining mechanical systems, sensing, control and automation.',
-    fullDescription: 'When standard off-the-shelf industrial equipment cannot satisfy unique process constraints, PropelTech engineers bespoke mechatronic solutions. We combine structural design, custom end-effector tooling, distributed sensor architectures, and industrial PLC control into cohesive production cells.',
+    id: 'automation-integration',
+    code: 'SOL.02 // AUTOMATION & INTEGRATION',
+    title: 'Automation & Integration',
+    subtitle: 'Controls & Fleet Software',
+    category: 'AUTOMATION & INTEGRATION',
+    tag: 'ENGINEERING FOCUS',
+    shortDescription: 'Safety-oriented controls, fleet software, and plant integration for autonomous hardware.',
+    fullDescription: 'A robot that can\'t talk to the rest of your plant is just an expensive cart. We build the controls and software layer that lets autonomous systems coordinate with each other and plug into how your operation already runs — your WMS, your ERP, your existing line.',
     iconName: 'Cpu',
     potentialApplications: [
-      'Bespoke production cells with multi-process operations',
-      'Specialized clamping and rotating fixtures for non-standard geometry',
-      'Automated testing and quality verification staging cells',
-      'Retrofit automation for legacy mechanical press and shear lines'
+      'Coordinating multiple robots on the same floor without collisions or bottlenecks',
+      'Connecting robot activity to your existing WMS, MES, or ERP systems',
+      'Real-time visibility into where material is and where it\'s headed',
+      'Safety interlocks between automated systems and human-operated equipment'
     ],
     engineeringConsiderations: [
-      'Deterministic industrial fieldbus networking (EtherCAT, PROFINET)',
-      'Modular mechanical framework design for future line reconfiguration',
-      'Thermal and environmental sealing for dusty or wet manufacturing zones',
-      'Comprehensive fault diagnostics and state-machine architecture'
+      'Software built to start with one robot and scale to a fleet without a rebuild',
+      'Clear, auditable safety logic',
+      'Integration designed around your existing systems, not a rip-and-replace',
+      'Realistic uptime and fault-recovery planning'
     ],
     keyCapabilities: [
-      'End-to-end bespoke cell design and mechanical engineering',
-      'Custom pneumatic, hydraulic, and electromechanical tooling',
-      'Integrated machine vision and dimensional verification staging',
-      'Centralized PLC control cabinet architecture'
+      'Centralized Fleet Traffic Management',
+      'WMS / MES / ERP API Handshakes',
+      'Real-Time Material Tracking & Dashboards',
+      'Deterministic Safety Interlocks'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=1200&q=80'
+    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'
+  },
+  {
+    id: 'aerial-uav',
+    code: 'SOL.03 // AERIAL & UAV SYSTEMS',
+    title: 'Aerial & UAV Systems',
+    subtitle: 'Unmanned Aerial Platforms',
+    category: 'AERIAL & UAV SYSTEMS',
+    tag: 'ENGINEERING FOCUS',
+    shortDescription: 'Unmanned aerial platforms engineered for industrial inspection, site mapping, and surveillance.',
+    fullDescription: 'Some inspection and monitoring work is faster, safer, and more thorough from the air. We design unmanned aerial platforms for facility inspection, mapping, and surveillance applications where sending a person up isn\'t practical.',
+    iconName: 'Plane',
+    potentialApplications: [
+      'Facility and site inspection without scaffolding or lifts',
+      'Aerial mapping and site surveys',
+      'Perimeter monitoring and surveillance'
+    ],
+    engineeringConsiderations: [
+      'Stable flight and control in real operating conditions',
+      'Sensor and payload integration matched to the inspection task',
+      'Safe operation around structures, equipment, and people'
+    ],
+    keyCapabilities: [
+      'Thermal & High-Resolution Optical Payloads',
+      'Autonomous Waypoint & Perimeter Missions',
+      'Robust Industrial Airframe Engineering',
+      'Secure Live Video & Telemetry Downlink'
+    ],
+    imageUrl: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80'
   }
 ];

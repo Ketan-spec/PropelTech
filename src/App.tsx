@@ -10,9 +10,7 @@ import { Footer } from './components/Footer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { HomePage } from './pages/HomePage';
 import { SolutionsPage } from './pages/SolutionsPage';
-import { IndustriesPage } from './pages/IndustriesPage';
-import { TechnologyPage } from './pages/TechnologyPage';
-import { ProjectsPage } from './pages/ProjectsPage';
+import { EngineeringPage } from './pages/EngineeringPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { PROJECTS_DATA } from './data/projects';
@@ -26,16 +24,12 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      const validPages: Page[] = ['home', 'solutions', 'industries', 'technology', 'projects', 'about', 'contact'];
+      const validPages: Page[] = ['home', 'solutions', 'engineering', 'about', 'contact'];
       
-      if (hash.startsWith('project/')) {
-        const projectId = hash.replace('project/', '');
-        const found = PROJECTS_DATA.find((p) => p.id === projectId);
-        if (found) {
-          setSelectedProject(found);
-          setCurrentPage('projects');
-          return;
-        }
+      if (hash === 'technology' || hash === 'projects' || hash.startsWith('project/')) {
+        setCurrentPage('engineering');
+        window.location.hash = 'engineering';
+        return;
       }
 
       if (validPages.includes(hash as Page)) {
@@ -87,20 +81,9 @@ export default function App() {
                 onNavigate={navigateTo} 
               />
             )}
-            {currentPage === 'industries' && (
-              <IndustriesPage 
+            {currentPage === 'engineering' && (
+              <EngineeringPage 
                 onNavigate={navigateTo} 
-              />
-            )}
-            {currentPage === 'technology' && (
-              <TechnologyPage 
-                onNavigate={navigateTo} 
-              />
-            )}
-            {currentPage === 'projects' && (
-              <ProjectsPage 
-                onNavigate={navigateTo} 
-                onSelectProject={handleSelectProject} 
               />
             )}
             {currentPage === 'about' && (

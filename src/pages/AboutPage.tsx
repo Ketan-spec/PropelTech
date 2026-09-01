@@ -198,40 +198,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 4. COMPANY PLACEHOLDERS / ROADMAP NOTICE */}
-      <section className="py-16 bg-[#F9F9F7] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="p-8 bg-white border border-slate-200">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div>
-                <div className="flex items-center gap-2 font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-2">
-                  <Building2 className="w-4 h-4" />
-                  <span>CORPORATE DEVELOPMENT REGISTRY</span>
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">
-                  Awaiting Official Company Information
-                </h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed font-light">
-                  As PropelTech reaches formal commercialization milestones, official executive biographies, global facility addresses, and accredited validation data will be published here.
-                </p>
-              </div>
-
-              <div className="space-y-3 font-mono text-xs text-slate-600">
-                <div className="p-4 bg-slate-50 border border-slate-200">
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-widest">EXECUTIVE TEAM</span>
-                  <span className="text-slate-900 font-semibold">[Engineering leadership profiles — awaiting official release]</span>
-                </div>
-                <div className="p-4 bg-slate-50 border border-slate-200">
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-widest">R&D FACILITY</span>
-                  <span className="text-slate-900 font-semibold">[Headquarters & prototype lab location — to be announced]</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. FINAL CTA */}
+      {/* 4. FINAL CTA */}
       <CTASection onTalkToEngineer={() => onNavigate('contact')} />
     </div>
   );

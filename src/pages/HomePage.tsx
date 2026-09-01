@@ -2,24 +2,27 @@ import React from 'react';
 import { Page, ProjectItem } from '../types';
 import { Button } from '../components/Button';
 import { SectionHeading } from '../components/SectionHeading';
-import { StatusBadge } from '../components/StatusBadge';
-import { CADVisualizer } from '../components/CADVisualizer';
 import { CTASection } from '../components/CTASection';
-import { SOLUTIONS_DATA } from '../data/solutions';
-import { INDUSTRIES_DATA } from '../data/industries';
 import { PROJECTS_DATA } from '../data/projects';
 import { 
   ArrowRight, 
-  ArrowUpCircle, 
-  Boxes, 
   Bot, 
   Cpu, 
   Wrench, 
-  Activity, 
   CheckCircle2, 
   ChevronRight,
-  ShieldAlert,
-  Layers
+  ShieldCheck,
+  Zap,
+  Radio,
+  Sliders,
+  Plane,
+  Truck,
+  Car,
+  Warehouse,
+  Factory,
+  Shield,
+  Layers,
+  ArrowUpRight
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -31,86 +34,75 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onSelectProject
 }) => {
-  const previewProjects = PROJECTS_DATA.slice(0, 3);
+  // 500kg-Class Underride Lifting AMR project
+  const featuredProject = PROJECTS_DATA.find(p => p.id === 'proj-01') || {
+    id: 'proj-01',
+    title: '500kg-Class Underride Lifting AMR',
+    status: 'In Development',
+    category: 'Autonomous Mobile Robots (AMR)',
+    shortDescription: 'An autonomous mobile robot engineered to drive under, lift, and transport heavy industrial carts across a warehouse floor — full battery, drivetrain, lifting-mechanism, and navigation design underway for continuous multi-shift operation.',
+    fullDescription: 'An autonomous mobile robot engineered to drive under, lift, and transport heavy industrial carts across a warehouse floor — full battery, drivetrain, lifting-mechanism, and navigation design underway for continuous multi-shift operation.',
+    technicalSpecs: [
+      { label: 'Payload Capacity', value: '500 kg nominal' },
+      { label: 'Navigation Architecture', value: '3D LiDAR SLAM + Dynamic Obstacle Evasion' },
+      { label: 'Battery Chemistry', value: 'LiFePO4 Multi-Shift Continuous Duty' },
+      { label: 'Safety Compliance', value: 'ISO 3691-4 Mobile Robot Standards' }
+    ],
+    timeline: 'Active Prototyping & Kinematic Bench Testing',
+    imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    tags: ['AMR', 'Underride Lift', '3D LiDAR', 'LiFePO4', '500kg Payload']
+  };
+
+  const scrollToCapabilities = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const el = document.getElementById('capabilities');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="w-full">
       {/* 1. HERO SECTION */}
-      <section className="relative bg-[#F9F9F7] pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden border-b border-slate-200">
+      <section className="relative bg-[#F9F9F7] pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden border-b border-slate-200">
         {/* Blueprint background grid */}
         <div className="absolute inset-0 bg-tech-grid opacity-50 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="max-w-4xl space-y-6">
             
-            {/* Left Headline & Messaging */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-amber-600"></span>
-                <span className="text-xs font-bold tracking-[0.2em] text-amber-600 uppercase font-mono">
-                  PROPELTECH // ADVANCED INDUSTRIAL SYSTEMS
-                </span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.06]">
-                Engineering the Future of <span className="text-amber-600">Industrial Lifting.</span>
-              </h1>
-
-              <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl font-light">
-                Intelligent lifting, automation and robotic solutions engineered for the demands of modern industry.
-              </p>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Button
-                  id="hero-explore-solutions-btn"
-                  variant="primary"
-                  size="lg"
-                  href="#solutions"
-                  onClick={() => onNavigate('solutions')}
-                >
-                  Explore Solutions
-                </Button>
-
-                <Button
-                  id="hero-talk-to-engineer-btn"
-                  variant="outline"
-                  size="lg"
-                  href="#contact"
-                  onClick={() => onNavigate('contact')}
-                >
-                  Talk to an Engineer
-                </Button>
-              </div>
-
-              {/* Quick specs / technical callouts */}
-              <div className="pt-6 border-t border-slate-200 grid grid-cols-3 gap-4 font-mono text-xs">
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-widest">FOCUS AREA</span>
-                  <span className="font-bold text-slate-900">High-Load Kinematics</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-widest">CONTROL ARCH</span>
-                  <span className="font-bold text-slate-900">Deterministic Loop</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-widest">SAFETY LOGIC</span>
-                  <span className="font-bold text-slate-900">Hardware Fail-Safe</span>
-                </div>
-              </div>
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-amber-600"></span>
+              <span className="text-xs font-bold tracking-[0.2em] text-amber-600 uppercase font-mono">
+                PROPELTECH // ENGINEERING AUTONOMOUS SYSTEMS
+              </span>
             </div>
 
-            {/* Right Interactive CAD / Kinematics Visualizer */}
-            <div className="lg:col-span-6">
-              <div className="relative">
-                {/* CAD Visualizer Container */}
-                <CADVisualizer />
-                
-                {/* Corner crosshairs */}
-                <div className="absolute -top-2 -left-2 text-xs font-mono text-slate-400 select-none">+</div>
-                <div className="absolute -top-2 -right-2 text-xs font-mono text-slate-400 select-none">+</div>
-                <div className="absolute -bottom-2 -left-2 text-xs font-mono text-slate-400 select-none">+</div>
-                <div className="absolute -bottom-2 -right-2 text-xs font-mono text-slate-400 select-none">+</div>
-              </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08]">
+              Engineering Autonomy for the <span className="text-amber-600">Industrial Floor.</span>
+            </h1>
+
+            <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl font-light">
+              PropelTech designs and builds autonomous mobile robots (AMR/AGV), industrial automation systems, and aerial platforms — engineered from first principles for Indian manufacturing and logistics.
+            </p>
+
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              <a
+                id="hero-talk-to-engineer-btn"
+                href="mailto:solutions@propeltech.co.in"
+                className="inline-flex items-center justify-center px-6 py-3.5 bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+              >
+                TALK TO AN ENGINEER
+              </a>
+
+              <a
+                id="hero-explore-engineering-btn"
+                href="#capabilities"
+                onClick={scrollToCapabilities}
+                className="inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+              >
+                EXPLORE OUR ENGINEERING
+              </a>
             </div>
 
           </div>
@@ -128,43 +120,43 @@ export const HomePage: React.FC<HomePageProps> = ({
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Built to Move What Matters.
+              Engineering Autonomy, From First Principles.
             </h2>
             <p className="mt-4 text-lg text-slate-600 leading-relaxed font-light">
-              PropelTech develops industrial lifting, material handling and automation solutions designed to improve how demanding industrial tasks are performed.
+              PropelTech designs autonomous mobile robots, automation systems, and aerial platforms for the physical problems of Indian manufacturing and logistics — approached the way hard engineering problems should be: load paths and power budgets worked out before a single line of marketing copy.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 3. CORE CAPABILITIES (LIFT, MOVE, AUTOMATE) */}
-      <section className="py-16 md:py-24 bg-[#F9F9F7] border-b border-slate-200">
+      {/* 3. CORE CAPABILITIES (AMR & AGV, AUTOMATE, AERIAL) */}
+      <section id="capabilities" className="py-16 md:py-24 bg-[#F9F9F7] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <SectionHeading
-            eyebrow="CORE PILLARS"
+            eyebrow="CORE CAPABILITIES"
             title="Engineered Core Capabilities"
-            description="Our technological focus is centered around three fundamental manufacturing imperatives: controlled lifting, safe material transit, and intelligent robotic automation."
+            description="Our technological focus is centered around three fundamental domains: autonomous ground transport, intelligent plant automation, and industrial aerial systems."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
-            {/* Capability 1: LIFT */}
+            {/* Capability 1: AMR & AGV */}
             <div className="p-8 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
               <div>
                 <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-amber-600 transition-colors">
-                  <ArrowUpCircle className="w-6 h-6" />
+                  <Truck className="w-6 h-6" />
                 </div>
                 <div className="font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-1">
                   01 // CAPABILITY
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
-                  LIFT
+                  AMR & AGV
                 </h3>
                 <p className="mt-1 font-semibold text-sm text-slate-900">
-                  Industrial lifting and positioning.
+                  Autonomous ground robots for material transport.
                 </p>
                 <p className="mt-3 text-sm text-slate-600 leading-relaxed font-light">
-                  Rigid multi-axis lifting structures, load-sensing counterbalance systems, and precision vertical positioning for high-mass industrial components.
+                  Custom-engineered autonomous mobile robots and AGVs — underride lifting platforms, tow/tug systems, and payload carriers — designed around your actual floor layout, load geometry, and cycle-time targets.
                 </p>
               </div>
 
@@ -173,29 +165,29 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => onNavigate('solutions')}
                   className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-slate-900 group-hover:text-amber-600 transition-colors"
                 >
-                  <span>Explore Lifting Solutions</span>
+                  <span>EXPLORE AMR/AGV ENGINEERING</span>
                   <ChevronRight className="w-4 h-4 ml-1" />
                 </button>
               </div>
             </div>
 
-            {/* Capability 2: MOVE */}
+            {/* Capability 2: AUTOMATE */}
             <div className="p-8 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
               <div>
                 <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-amber-600 transition-colors">
-                  <Boxes className="w-6 h-6" />
+                  <Cpu className="w-6 h-6" />
                 </div>
                 <div className="font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-1">
                   02 // CAPABILITY
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
-                  MOVE
+                  AUTOMATE
                 </h3>
                 <p className="mt-1 font-semibold text-sm text-slate-900">
-                  Material handling and transfer.
+                  Controls, fleet software, and plant integration.
                 </p>
                 <p className="mt-3 text-sm text-slate-600 leading-relaxed font-light">
-                  Engineered transfer mechanisms, intelligent shuttles, and continuous intralogistics systems designed to eliminate transit bottlenecks.
+                  Safety-oriented control architecture, fleet management, and integration into WMS/MES/ERP systems — the layer that makes autonomous hardware usable on a live production floor.
                 </p>
               </div>
 
@@ -204,29 +196,29 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => onNavigate('solutions')}
                   className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-slate-900 group-hover:text-amber-600 transition-colors"
                 >
-                  <span>Explore Handling Systems</span>
+                  <span>EXPLORE AUTOMATION</span>
                   <ChevronRight className="w-4 h-4 ml-1" />
                 </button>
               </div>
             </div>
 
-            {/* Capability 3: AUTOMATE */}
+            {/* Capability 3: AERIAL */}
             <div className="p-8 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
               <div>
                 <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-amber-600 transition-colors">
-                  <Bot className="w-6 h-6" />
+                  <Plane className="w-6 h-6" />
                 </div>
                 <div className="font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-1">
                   03 // CAPABILITY
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
-                  AUTOMATE
+                  AERIAL
                 </h3>
                 <p className="mt-1 font-semibold text-sm text-slate-900">
-                  Robotics and intelligent automation.
+                  Drones and UAV systems for inspection & surveillance.
                 </p>
                 <p className="mt-3 text-sm text-slate-600 leading-relaxed font-light">
-                  Collaborative load offloading, sensor-guided trajectory solvers, and closed-loop process automation for repetitive manufacturing tasks.
+                  Unmanned aerial platforms engineered for industrial inspection, site mapping, and surveillance applications.
                 </p>
               </div>
 
@@ -235,7 +227,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => onNavigate('solutions')}
                   className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-slate-900 group-hover:text-amber-600 transition-colors"
                 >
-                  <span>Explore Automation</span>
+                  <span>EXPLORE AERIAL SYSTEMS</span>
                   <ChevronRight className="w-4 h-4 ml-1" />
                 </button>
               </div>
@@ -245,74 +237,115 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 4. INDUSTRIES PREVIEW */}
+      {/* 4. APPLICATION SECTORS (Automotive & EV first, Warehousing, Heavy Eng, Defense) */}
       <section className="py-16 md:py-24 bg-[#F2F2EF] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <span className="h-[1px] w-6 bg-amber-600 inline-block" />
-                <span className="font-mono text-xs font-bold tracking-[0.2em] text-amber-600 uppercase">
-                  APPLICATION SECTORS
-                </span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                Engineered for Industry.
-              </h2>
-              <p className="mt-3 text-base text-slate-600 max-w-2xl font-light">
-                Targeting demanding industrial sectors where precision kinematics, safety, and continuous duty cycles are paramount.
-              </p>
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-[1px] w-6 bg-amber-600 inline-block" />
+              <span className="font-mono text-xs font-bold tracking-[0.2em] text-amber-600 uppercase">
+                APPLICATION SECTORS
+              </span>
             </div>
-
-            <Button
-              variant="outline"
-              size="md"
-              href="#industries"
-              onClick={() => onNavigate('industries')}
-              className="mt-4 md:mt-0"
-            >
-              View All Industries
-            </Button>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Engineered for Industry.
+            </h2>
+            <p className="mt-3 text-base text-slate-600 max-w-2xl font-light">
+              Targeting demanding industrial sectors where precision kinematics, safety, and continuous duty cycles are paramount.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {INDUSTRIES_DATA.map((ind) => (
-              <div 
-                key={ind.id}
-                onClick={() => onNavigate('industries')}
-                className="group bg-white border border-slate-200 overflow-hidden hover:border-slate-900 hover:shadow-md transition-all duration-300 cursor-pointer flex flex-col justify-between"
-              >
-                <div>
-                  <div className="h-40 w-full overflow-hidden bg-slate-900">
-                    <img 
-                      src={ind.imageUrl} 
-                      alt={ind.name}
-                      className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" 
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
-                      {ind.name}
-                    </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3 font-light">
-                      {ind.tagline}
-                    </p>
-                  </div>
+            
+            {/* Sector 1: Automotive & EV Manufacturing */}
+            <div className="bg-white border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div className="h-40 w-full overflow-hidden bg-slate-900">
+                  <img 
+                    src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" 
+                    alt="Automotive & EV Manufacturing"
+                    className="w-full h-full object-cover opacity-85" 
+                  />
                 </div>
-
-                <div className="px-5 pb-5 pt-2">
-                  <div className="flex items-center text-xs font-bold uppercase tracking-widest text-slate-900 group-hover:text-amber-600">
-                    <span>Explore Applications</span>
-                    <ChevronRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    Automotive & EV Manufacturing
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                    Autonomous material transport and automation for vehicle assembly and component lines.
+                  </p>
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* Sector 2: Warehousing & Intralogistics */}
+            <div className="bg-white border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div className="h-40 w-full overflow-hidden bg-slate-900">
+                  <img 
+                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" 
+                    alt="Warehousing & Intralogistics"
+                    className="w-full h-full object-cover opacity-85" 
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    Warehousing & Intralogistics
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                    AMR/AGV systems for pallet, cart, and container flow across warehouse floors.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Sector 3: Heavy Engineering & Manufacturing */}
+            <div className="bg-white border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div className="h-40 w-full overflow-hidden bg-slate-900">
+                  <img 
+                    src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" 
+                    alt="Heavy Engineering & Manufacturing"
+                    className="w-full h-full object-cover opacity-85" 
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    Heavy Engineering & Manufacturing
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                    High-payload autonomous transport and positioning for heavy industrial components.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Sector 4: Defense & Surveillance */}
+            <div className="bg-white border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div className="h-40 w-full overflow-hidden bg-slate-900">
+                  <img 
+                    src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80" 
+                    alt="Defense & Surveillance"
+                    className="w-full h-full object-cover opacity-85" 
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    Defense & Surveillance
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                    Aerial platforms engineered for inspection, mapping, and surveillance applications.
+                  </p>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* 5. TECHNOLOGY PREVIEW */}
+      {/* 5. ARCHITECTURE & TECHNOLOGY (4 cards) */}
       <section className="py-16 md:py-24 bg-[#F9F9F7] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -321,7 +354,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-[1px] w-6 bg-amber-600 inline-block" />
                 <span className="font-mono text-xs font-bold tracking-[0.2em] text-amber-600 uppercase">
-                  ARCHITECTURE & R&D
+                  ARCHITECTURE & TECHNOLOGY
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
@@ -345,43 +378,47 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               
-              <div className="p-6 bg-white border border-slate-200">
+              {/* Card 1: Perception & Navigation */}
+              <div className="p-6 bg-white border border-slate-200 hover:border-slate-400 transition-colors shadow-xs">
+                <div className="flex items-center gap-2.5 mb-2 text-slate-900">
+                  <Radio className="w-5 h-5 text-amber-600" />
+                  <h3 className="font-bold text-sm">Perception & Navigation</h3>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed font-light">
+                  3D LiDAR-based SLAM navigation with real-time obstacle detection, engineered for dynamic, shared industrial floors.
+                </p>
+              </div>
+
+              {/* Card 2: Power & Drivetrain */}
+              <div className="p-6 bg-white border border-slate-200 hover:border-slate-400 transition-colors shadow-xs">
+                <div className="flex items-center gap-2.5 mb-2 text-slate-900">
+                  <Zap className="w-5 h-5 text-amber-600" />
+                  <h3 className="font-bold text-sm">Power & Drivetrain</h3>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed font-light">
+                  LiFePO4 battery architecture sized for continuous multi-shift duty cycles, paired with precision drive-wheel motor selection for heavy payload classes.
+                </p>
+              </div>
+
+              {/* Card 3: Mechanical & Lifting Design */}
+              <div className="p-6 bg-white border border-slate-200 hover:border-slate-400 transition-colors shadow-xs">
                 <div className="flex items-center gap-2.5 mb-2 text-slate-900">
                   <Wrench className="w-5 h-5 text-amber-600" />
-                  <h3 className="font-bold text-sm">Mechanical Engineering</h3>
+                  <h3 className="font-bold text-sm">Mechanical & Lifting Design</h3>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed font-light">
-                  High-yield structural frameworks, zero-backlash harmonic drives, and low-friction linear guides designed via dynamic FEA.
+                  FEA-validated structural and lifting-mechanism design, engineered around real load geometries rather than generic payload ratings.
                 </p>
               </div>
 
-              <div className="p-6 bg-white border border-slate-200">
+              {/* Card 4: Controls & Safety */}
+              <div className="p-6 bg-white border border-slate-200 hover:border-slate-400 transition-colors shadow-xs">
                 <div className="flex items-center gap-2.5 mb-2 text-slate-900">
-                  <Bot className="w-5 h-5 text-amber-600" />
-                  <h3 className="font-bold text-sm">Robotics & Kinematics</h3>
+                  <ShieldCheck className="w-5 h-5 text-amber-600" />
+                  <h3 className="font-bold text-sm">Controls & Safety</h3>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed font-light">
-                  Multi-axis articulated arm kinematics, real-time inverse kinematic solvers, and zero-gravity human guidance modes.
-                </p>
-              </div>
-
-              <div className="p-6 bg-white border border-slate-200">
-                <div className="flex items-center gap-2.5 mb-2 text-slate-900">
-                  <Cpu className="w-5 h-5 text-amber-600" />
-                  <h3 className="font-bold text-sm">Industrial Automation</h3>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed font-light">
-                  Deterministic EtherCAT/PROFINET control, distributed I/O, and seamless SCADA/MES plant architecture integration.
-                </p>
-              </div>
-
-              <div className="p-6 bg-white border border-slate-200">
-                <div className="flex items-center gap-2.5 mb-2 text-slate-900">
-                  <Activity className="w-5 h-5 text-amber-600" />
-                  <h3 className="font-bold text-sm">Intelligent Control</h3>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed font-light">
-                  High-frequency closed-loop disturbance rejection, dynamic COG calculation, and continuous mechanical health telemetry.
+                  Redundant, safety-oriented control architecture designed with reference to established mobile-robot safety standards (e.g. ISO 3691-4), integrated with plant-level fieldbus and SCADA/MES systems.
                 </p>
               </div>
 
@@ -391,7 +428,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 6. PROJECTS IN PROGRESS PREVIEW */}
+      {/* 6. CURRENT ENGINEERING WORK (Single featured/highlighted block) */}
       <section className="py-16 md:py-24 bg-[#F2F2EF] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           
@@ -400,82 +437,130 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-[1px] w-6 bg-amber-600 inline-block" />
                 <span className="font-mono text-xs font-bold tracking-[0.2em] text-amber-600 uppercase">
-                  R&D PIPELINE
+                  CURRENT ENGINEERING WORK
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                Engineering in Progress.
+                Current Engineering Work.
               </h2>
               <p className="mt-3 text-base text-slate-600 max-w-2xl font-light">
-                PropelTech is actively developing a portfolio of intelligent lifting, automation, and material-handling platforms.
+                We're not showing you a demo reel — here's what we're actually building right now.
               </p>
             </div>
 
             <Button
               variant="outline"
               size="md"
-              href="#projects"
-              onClick={() => onNavigate('projects')}
+              href="#engineering"
+              onClick={() => onNavigate('engineering')}
               className="mt-4 md:mt-0"
             >
-              View All Projects
+              View Engineering Details
             </Button>
           </div>
 
-          {/* Development state transparency notice */}
-          <div className="mb-8 p-4 bg-white border border-slate-200 flex items-start gap-3 text-xs text-slate-600">
-            <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-            <div>
-              <strong className="text-slate-900 font-bold">Development & Concept Status:</strong> The initiatives below represent active engineering R&D and laboratory prototypes under continuous validation.
+          {/* Single Featured Highlighted Block */}
+          <div className="bg-white border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            
+            {/* Image & Visualizer Column */}
+            <div className="lg:col-span-5 relative bg-slate-900 min-h-[300px] lg:min-h-[420px] overflow-hidden">
+              <img 
+                src={featuredProject.imageUrl} 
+                alt={featuredProject.title}
+                className="w-full h-full object-cover opacity-85" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+              
+              <div className="absolute top-4 left-4">
+                <span className="inline-flex items-center px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold uppercase tracking-wider">
+                  STATUS: IN DEVELOPMENT
+                </span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 text-white">
+                <span className="font-mono text-[10px] text-amber-400 uppercase tracking-widest block mb-1">
+                  CORE PLATFORM REFERENCE // PT-AMR-500
+                </span>
+                <span className="text-sm font-semibold block text-slate-200">
+                  Full multi-shift mechanical, power & navigation validation
+                </span>
+              </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {previewProjects.map((proj) => (
-              <div
-                key={proj.id}
-                className="bg-white border border-slate-200 overflow-hidden hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs"
-              >
-                <div>
-                  <div className="relative h-48 w-full overflow-hidden bg-slate-900">
-                    <img 
-                      src={proj.imageUrl} 
-                      alt={proj.title}
-                      className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500" 
-                    />
-                    <div className="absolute top-3 left-3">
-                      <StatusBadge status={proj.status} size="sm" />
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
-                      {proj.title}
-                    </h3>
-                    <p className="mt-3 text-xs text-slate-600 leading-relaxed line-clamp-3 font-light">
-                      {proj.shortDescription}
-                    </p>
-                  </div>
+            {/* Technical Detail Column */}
+            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between bg-white">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="font-mono text-xs text-amber-600 font-bold uppercase tracking-wider">
+                    ACTIVE PROJECT PIPELINE
+                  </span>
+                  <span className="text-slate-300">•</span>
+                  <span className="font-mono text-xs text-slate-500 uppercase">
+                    ID: {featuredProject.id.toUpperCase()}
+                  </span>
                 </div>
 
-                <div className="p-6 pt-0">
-                  <button
-                    onClick={() => onSelectProject(proj)}
-                    className="w-full inline-flex items-center justify-between px-4 py-2.5 bg-slate-100 hover:bg-slate-900 text-slate-900 hover:text-white border border-slate-300 hover:border-slate-900 text-xs font-bold tracking-widest uppercase transition-all duration-200"
-                  >
-                    <span>Inspect Engineering Details</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                  {featuredProject.title}
+                </h3>
+
+                <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-light">
+                  {featuredProject.shortDescription}
+                </p>
+
+                {/* Subsystem spec points */}
+                <div className="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                  <div className="p-3 bg-slate-50 border border-slate-200">
+                    <span className="text-slate-500 block text-[10px] uppercase">Payload Rating</span>
+                    <span className="font-bold text-slate-900">500 kg nominal load</span>
+                  </div>
+                  <div className="p-3 bg-slate-50 border border-slate-200">
+                    <span className="text-slate-500 block text-[10px] uppercase">Navigation</span>
+                    <span className="font-bold text-slate-900">3D LiDAR SLAM + Obstacle Avoidance</span>
+                  </div>
+                  <div className="p-3 bg-slate-50 border border-slate-200">
+                    <span className="text-slate-500 block text-[10px] uppercase">Battery Chemistry</span>
+                    <span className="font-bold text-slate-900">LiFePO4 Continuous Multi-Shift</span>
+                  </div>
+                  <div className="p-3 bg-slate-50 border border-slate-200">
+                    <span className="text-slate-500 block text-[10px] uppercase">Safety Standard</span>
+                    <span className="font-bold text-slate-900">ISO 3691-4 Mobile Robot Ready</span>
+                  </div>
                 </div>
               </div>
-            ))}
+
+              {/* Action Buttons */}
+              <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-4">
+                <button
+                  onClick={() => onNavigate('engineering')}
+                  className="inline-flex items-center px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <span>Explore Engineering Breakdown</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-2" />
+                </button>
+
+                <a
+                  href="mailto:solutions@propeltech.co.in"
+                  className="inline-flex items-center px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <span>Talk to an Engineer</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 ml-1.5" />
+                </a>
+              </div>
+
+            </div>
+
           </div>
 
         </div>
       </section>
 
-      {/* 7. FINAL CTA */}
-      <CTASection onTalkToEngineer={() => onNavigate('contact')} />
+      {/* 7. FINAL CONTACT / CTA */}
+      <CTASection 
+        headline="Have an Automation or AMR Challenge?"
+        body="Whether you're planning autonomous material transport, evaluating an AMR/AGV vendor, or exploring aerial inspection systems, our engineering team is ready to walk through your technical requirements."
+        onTalkToEngineer={() => onNavigate('contact')} 
+      />
     </div>
   );
 };

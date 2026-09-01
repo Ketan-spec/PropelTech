@@ -5,11 +5,17 @@ import { ArrowRight, MessageSquareCode } from 'lucide-react';
 interface CTASectionProps {
   onTalkToEngineer?: () => void;
   id?: string;
+  headline?: string;
+  subheadline?: string;
+  body?: string;
 }
 
 export const CTASection: React.FC<CTASectionProps> = ({
   onTalkToEngineer,
-  id = 'global-cta-section'
+  id = 'global-cta-section',
+  headline = 'Have an Industrial Challenge?',
+  subheadline = "Let's engineer the solution.",
+  body = "Whether you are planning autonomous material transport, evaluating an AMR/AGV vendor, or exploring aerial inspection systems, our engineering team is ready to analyze your technical requirements."
 }) => {
   return (
     <section id={id} className="relative bg-[#0F172A] text-white py-16 sm:py-20 lg:py-24 overflow-hidden border-t border-slate-800">
@@ -35,36 +41,37 @@ export const CTASection: React.FC<CTASectionProps> = ({
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
-            Have an Industrial Challenge?
+            {headline}
           </h2>
 
-          <p className="mt-4 text-xl text-slate-300 font-light">
-            Let's engineer the solution.
-          </p>
+          {subheadline && (
+            <p className="mt-4 text-xl text-slate-300 font-light">
+              {subheadline}
+            </p>
+          )}
 
           <p className="mt-4 text-base text-slate-400 leading-relaxed max-w-2xl font-light">
-            Whether you are planning a high-cadence assembly line, investigating ergonomic heavy-load positioning, or exploring custom mechatronic automation, our engineering team is ready to analyze your technical requirements.
+            {body}
           </p>
 
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
-            <Button
+            <a
               id="cta-talk-to-engineer-btn"
-              variant="accent"
-              size="lg"
-              href="#contact"
-              onClick={onTalkToEngineer}
+              href="mailto:solutions@propeltech.co.in"
+              className="inline-flex items-center justify-center px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
             >
-              Talk to an Engineer
-            </Button>
+              TALK TO AN ENGINEER
+            </a>
 
             <Button
               id="cta-explore-solutions-btn"
               variant="outline"
               size="lg"
               href="#solutions"
+              onClick={onTalkToEngineer}
               className="bg-transparent text-white border-slate-600 hover:bg-white hover:text-slate-900"
             >
-              Review Solutions
+              Technical Inquiry Form
             </Button>
           </div>
         </div>

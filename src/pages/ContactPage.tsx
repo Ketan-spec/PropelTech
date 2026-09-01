@@ -34,10 +34,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   const [errorMsg, setErrorMsg] = useState('');
 
   const solutionOptions = [
-    'Industrial Lifting',
-    'Material Handling',
-    'Robotic Assistance',
-    'Custom Automation',
+    'AMR & AGV Systems',
+    'Automation & Integration',
+    'Aerial & UAV Systems',
     'Custom Engineering'
   ];
 
@@ -331,7 +330,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     <Mail className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold text-slate-900 block">Direct Intake Email</span>
-                      <span className="text-slate-600 font-mono">[Official inquiry routing: contact@propeltech-solutions.internal]</span>
+                      <a 
+                        href="mailto:solutions@propeltech.co.in" 
+                        className="text-amber-600 hover:text-amber-700 font-mono font-medium hover:underline transition-colors block mt-0.5"
+                      >
+                        solutions@propeltech.co.in
+                      </a>
                     </div>
                   </div>
 
@@ -339,7 +343,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     <Phone className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold text-slate-900 block">Direct Engineering Hotline</span>
-                      <span className="text-slate-600 font-mono">[Direct line placeholder — scheduled inquiries only]</span>
+                      <a 
+                        href="tel:+919566980125" 
+                        className="text-amber-600 hover:text-amber-700 font-mono font-medium hover:underline transition-colors block mt-0.5"
+                      >
+                        +91 95669 80125
+                      </a>
                     </div>
                   </div>
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page } from '../types';
-import { ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, ArrowUpRight, Mail, Phone } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: Page) => void;
@@ -24,9 +24,29 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Engineering intelligent lifting, automation, and robotic solutions engineered for the demands of modern industry.
             </p>
 
-            <div className="pt-2 flex items-center gap-2 font-mono text-xs text-slate-400">
-              <ShieldCheck className="w-4 h-4 text-amber-500" />
-              <span>EMERGING INDUSTRIAL TECH // R&D DISCLOSURE</span>
+            <div className="pt-2 flex flex-col gap-2 font-mono text-xs text-slate-400">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-amber-500" />
+                <span>EMERGING INDUSTRIAL TECH // R&D DISCLOSURE</span>
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <Mail className="w-4 h-4 text-amber-500" />
+                <a 
+                  href="mailto:solutions@propeltech.co.in" 
+                  className="text-amber-400 hover:text-amber-300 transition-colors"
+                >
+                  solutions@propeltech.co.in
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-amber-500" />
+                <a 
+                  href="tel:+919566980125" 
+                  className="text-amber-400 hover:text-amber-300 transition-colors"
+                >
+                  +91 95669 80125
+                </a>
+              </div>
             </div>
           </div>
 
@@ -38,22 +58,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-2.5 text-xs font-mono uppercase tracking-wider text-slate-400">
               <li>
                 <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
-                  Industrial Lifting
+                  AMR & AGV Systems
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
-                  Material Handling
+                  Automation & Integration
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
-                  Robotic Assistance
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
-                  Custom Automation
+                  Aerial & UAV Systems
                 </button>
               </li>
             </ul>
@@ -66,23 +81,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <ul className="space-y-2.5 text-xs font-mono uppercase tracking-wider text-slate-400">
               <li>
-                <button onClick={() => onNavigate('industries')} className="hover:text-amber-400 transition-colors text-left">
-                  Automotive
+                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                  Automotive & EV Manufacturing
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('industries')} className="hover:text-amber-400 transition-colors text-left">
-                  Manufacturing & Machining
+                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                  Warehousing & Intralogistics
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('industries')} className="hover:text-amber-400 transition-colors text-left">
-                  Heavy Engineering
+                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                  Manufacturing & Heavy Engineering
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('industries')} className="hover:text-amber-400 transition-colors text-left">
-                  Logistics & Warehousing
+                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                  Defense & Surveillance
                 </button>
               </li>
             </ul>
@@ -95,13 +110,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <ul className="space-y-2.5 text-xs font-mono uppercase tracking-wider text-slate-400">
               <li>
-                <button onClick={() => onNavigate('technology')} className="hover:text-amber-400 transition-colors text-left">
-                  Technology Stack
+                <button onClick={() => onNavigate('home')} className="hover:text-amber-400 transition-colors text-left">
+                  Home
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('projects')} className="hover:text-amber-400 transition-colors text-left">
-                  Projects & R&D
+                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                  Solutions
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('engineering')} className="hover:text-amber-400 transition-colors text-left">
+                  Engineering
                 </button>
               </li>
               <li>
