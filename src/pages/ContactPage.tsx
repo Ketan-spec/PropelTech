@@ -343,12 +343,21 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     <Phone className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold text-slate-900 block">Direct Engineering Hotline</span>
-                      <a 
-                        href="tel:+919566980125" 
-                        className="text-amber-600 hover:text-amber-700 font-mono font-medium hover:underline transition-colors block mt-0.5"
-                      >
-                        +91 95669 80125
-                      </a>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <a 
+                          href="tel:+919834410962" 
+                          className="text-amber-600 hover:text-amber-700 font-mono font-medium hover:underline transition-colors block"
+                        >
+                          +91 98344 10962
+                        </a>
+                        <span className="text-slate-300">/</span>
+                        <a 
+                          href="tel:+919566980125" 
+                          className="text-amber-600 hover:text-amber-700 font-mono font-medium hover:underline transition-colors block"
+                        >
+                          +91 95669 80125
+                        </a>
+                      </div>
                     </div>
                   </div>
 
@@ -356,29 +365,30 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold text-slate-900 block">Engineering Review Hours</span>
-                      <span className="text-slate-600 font-mono">Monday – Friday: 08:00 – 18:00 UTC</span>
+                      <span className="text-slate-600 font-mono">Monday – Friday: 08:00 – 18:00 IST</span>
                     </div>
                   </div>
 
                 </div>
               </div>
 
-              {/* R&D Center Placeholder Notice */}
+              {/* Manufacturing & R&D Center Address */}
               <div className="bg-[#0F172A] text-white border border-slate-800 p-6 sm:p-8 shadow-xs">
                 <div className="flex items-center gap-2 font-mono text-xs text-amber-400 uppercase font-bold tracking-wider mb-2">
                   <MapPin className="w-4 h-4 text-amber-500" />
-                  <span>R&D FACILITY & TESTING LABS</span>
+                  <span>MANUFACTURING FACILITY & R&D LABS</span>
                 </div>
                 <h4 className="text-lg font-bold text-white">
-                  Global Headquarters & Testing Center
+                  Works & Engineering Center
                 </h4>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed font-light">
-                  [PropelTech Prototype Engineering Center — Facility address to be published upon upcoming commercial launch milestone]
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed font-light font-mono">
+                  No.12/23, SIDCO Industrial Estate, Orikkai,<br />
+                  Kancheepuram Dist., Kancheepuram - 631 502
                 </p>
 
                 <div className="mt-6 pt-4 border-t border-slate-800 flex items-center gap-2 text-xs font-mono text-amber-400">
                   <ShieldCheck className="w-4 h-4 text-amber-500" />
-                  <span>ISO & OSHA COMPLIANT LAB STANDARDS</span>
+                  <span>ISO & INDUSTRIAL SAFETY STANDARDS</span>
                 </div>
               </div>
 

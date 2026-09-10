@@ -74,16 +74,17 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-amber-600"></span>
               <span className="text-xs font-bold tracking-[0.2em] text-amber-600 uppercase font-mono">
-                PROPELTECH // ENGINEERING AUTONOMOUS SYSTEMS
+                PROPELTECH // INDUSTRIAL AUTOMATION & PRECISION COMPONENTS
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08]">
-              Engineering Autonomy for the <span className="text-amber-600">Industrial Floor.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1]">
+              Engineering Industry.<br />
+              <span className="text-amber-600">From Precision Components to Autonomous Systems.</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl font-light">
-              PropelTech designs and builds autonomous mobile robots (AMR/AGV), industrial automation systems, and aerial platforms — engineered from first principles for Indian manufacturing and logistics.
+              PropelTech engineers autonomous mobile robots (AMR/AGV), industrial automation, and aerial systems — alongside a long-standing line of precision rubber, sealing, and polymer components for industrial and pharmaceutical applications.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-4">

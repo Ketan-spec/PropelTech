@@ -3,6 +3,7 @@ import { Page } from '../types';
 import { PageHero } from '../components/PageHero';
 import { CTASection } from '../components/CTASection';
 import { SOLUTIONS_DATA } from '../data/solutions';
+import { MATERIALS_COMPONENTS_DATA } from '../data/materials';
 import { 
   Truck,
   Cpu, 
@@ -205,7 +206,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div className="bg-white p-5 border border-slate-200">
               <h4 className="text-sm font-bold text-slate-900 tracking-tight">
                 Automotive & EV Manufacturing
@@ -241,7 +242,109 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({ onNavigate }) => {
                 Aerial inspection and monitoring platforms.
               </p>
             </div>
+
+            <div className="bg-white p-5 border border-slate-200">
+              <h4 className="text-sm font-bold text-slate-900 tracking-tight">
+                Pharmaceuticals & Medical Devices
+              </h4>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                Precision elastomeric closures, stoppers, and polymer components.
+              </p>
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* 4. MATERIALS & COMPONENT ENGINEERING */}
+      <section id="materials-engineering" className="py-20 md:py-28 bg-[#F9F9F7] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          {/* Section Header */}
+          <div className="max-w-3xl mb-12 md:mb-16">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-[1px] w-6 bg-amber-600 inline-block" />
+              <span className="font-mono text-xs font-bold tracking-[0.2em] text-amber-600 uppercase">
+                ESTABLISHED CAPABILITY // PRECISION MANUFACTURING
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Materials & Component Engineering
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-light">
+              Alongside our autonomous systems work, PropelTech engineers and manufactures precision rubber, sealing, and polymer components for industrial, pharmaceutical, and material-handling applications — the same engineering discipline, applied to a different class of problem.
+            </p>
+          </div>
+
+          {/* Six Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {MATERIALS_COMPONENTS_DATA.map((item) => (
+              <div
+                key={item.id}
+                id={`card-${item.id}`}
+                className="bg-white border border-slate-200 hover:border-slate-300 transition-all flex flex-col justify-between shadow-xs"
+              >
+                <div>
+                  {/* Card Image */}
+                  <div className="relative h-52 w-full overflow-hidden bg-slate-900 border-b border-slate-100">
+                    <img 
+                      src={item.imageUrl} 
+                      alt={item.title}
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = item.fallbackImageUrl;
+                      }}
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                    <div className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-xs px-2.5 py-1 border border-slate-700">
+                      <span className="font-mono text-[10px] text-amber-400 font-bold uppercase tracking-wider">
+                        {item.code}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="p-6 sm:p-7">
+                    <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+                      {item.title}
+                    </h3>
+                    
+                    <p className="mt-3 text-sm text-slate-600 leading-relaxed font-light">
+                      {item.description}
+                    </p>
+
+                    {/* Product Range */}
+                    <div className="mt-6 pt-5 border-t border-slate-100">
+                      <div className="font-mono text-xs font-bold text-slate-900 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
+                        <span>Product Range</span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed font-light">
+                        {item.productRangeRaw}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card Action */}
+                <div className="px-6 sm:px-7 pb-6 pt-2">
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+                      {item.tag}
+                    </span>
+                    <button
+                      onClick={() => onNavigate('contact')}
+                      className="inline-flex items-center gap-1 font-mono text-xs text-amber-600 hover:text-amber-700 font-bold uppercase tracking-wider transition-colors"
+                    >
+                      <span>INQUIRE SPECS</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            ))}
+          </div>
+
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page } from '../types';
-import { ShieldCheck, ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { ShieldCheck, ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: Page) => void;
@@ -21,16 +21,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
             
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm font-light">
-              Engineering intelligent lifting, automation, and robotic solutions engineered for the demands of modern industry.
+              Engineering autonomous mobile robots, plant automation systems, and precision industrial rubber, sealing, and polymer components.
             </p>
 
-            <div className="pt-2 flex flex-col gap-2 font-mono text-xs text-slate-400">
+            <div className="pt-2 flex flex-col gap-2.5 font-mono text-xs text-slate-400">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-amber-500" />
-                <span>EMERGING INDUSTRIAL TECH // R&D DISCLOSURE</span>
+                <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
+                <span>ESTABLISHED INDUSTRIAL MANUFACTURING & R&D</span>
               </div>
-              <div className="flex items-center gap-2 pt-1">
-                <Mail className="w-4 h-4 text-amber-500" />
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-amber-500 shrink-0" />
                 <a 
                   href="mailto:solutions@propeltech.co.in" 
                   className="text-amber-400 hover:text-amber-300 transition-colors"
@@ -38,14 +38,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   solutions@propeltech.co.in
                 </a>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-amber-500" />
+              <div className="flex items-center gap-2 flex-wrap">
+                <Phone className="w-4 h-4 text-amber-500 shrink-0" />
+                <a 
+                  href="tel:+919834410962" 
+                  className="text-amber-400 hover:text-amber-300 transition-colors"
+                >
+                  +91 98344 10962
+                </a>
+                <span className="text-slate-600">/</span>
                 <a 
                   href="tel:+919566980125" 
                   className="text-amber-400 hover:text-amber-300 transition-colors"
                 >
                   +91 95669 80125
                 </a>
+              </div>
+              <div className="flex items-start gap-2 pt-1 font-sans text-xs text-slate-300 font-light">
+                <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">
+                  No.12/23, SIDCO Industrial Estate, Orikkai, Kancheepuram Dist., Kancheepuram - 631 502
+                </span>
               </div>
             </div>
           </div>
@@ -69,6 +82,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li>
                 <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
                   Aerial & UAV Systems
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                  Industrial Rubber & Polymer Solutions
                 </button>
               </li>
             </ul>
@@ -98,6 +116,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li>
                 <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
                   Defense & Surveillance
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                  Pharmaceuticals & Medical Devices
                 </button>
               </li>
             </ul>
