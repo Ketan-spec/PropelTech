@@ -37,15 +37,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     'AMR & AGV Systems',
     'Automation & Integration',
     'Aerial & UAV Systems',
+    'Industrial Rubber & Polymer Solutions',
     'Custom Engineering'
   ];
 
   const industryOptions = [
-    'Automotive & EV',
-    'Manufacturing & Machining',
-    'Heavy Engineering & Marine',
-    'Logistics & Intralogistics',
-    'Aerospace & Defense',
+    'Automotive & EV Manufacturing',
+    'Warehousing & Intralogistics',
+    'Manufacturing & Heavy Engineering',
+    'Defense & Surveillance',
+    'Pharmaceuticals & Medical Devices',
     'Other Industrial Sector'
   ];
 

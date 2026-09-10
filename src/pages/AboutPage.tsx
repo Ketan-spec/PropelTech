@@ -25,31 +25,31 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     {
       title: 'Safety',
       tagline: 'Fundamental Design Priority',
-      description: 'Zero compromise on operator protection. Every lifting linkage and robotic joint integrates redundant mechanical holding brakes, dual-channel interlocks, and dynamic envelope containment.',
+      description: 'Every system we design — whether a mobile robot working alongside people or a pharmaceutical-grade seal — is engineered with safety as a starting constraint, not an afterthought.',
       icon: <ShieldCheck className="w-6 h-6 text-emerald-600" />
     },
     {
       title: 'Precision',
-      tagline: 'Sub-Millimeter Kinematics',
-      description: 'Engineering rigid mechanical structures and low-backlash cycloidal drives that achieve deterministic, repeatable micro-positioning even under maximum rated payload dynamics.',
+      tagline: 'Material & Mechanical Accuracy',
+      description: "From load-bearing mechanical structures to material formulation and tolerance, precision is what separates a component that works from one that's merely close.",
       icon: <Target className="w-6 h-6 text-amber-600" />
     },
     {
       title: 'Reliability',
-      tagline: 'Continuous Industrial Duty',
-      description: 'Designing for the harsh realities of manufacturing floors—abrasive dust, continuous 24/7 duty cycles, thermal expansion, and rugged electrical noise immunity.',
+      tagline: 'Built for Real Operating Conditions',
+      description: "Designed for the real conditions of a working plant floor — dust, continuous duty cycles, everyday wear — whether that's a robot's drivetrain or a rubber seal's service life.",
       icon: <Compass className="w-6 h-6 text-slate-800" />
     },
     {
       title: 'Innovation',
-      tagline: 'Mechatronic & Sensor Intelligence',
-      description: 'Fusing advanced multi-axis force-torque sensing, closed-loop state estimation, and modern fieldbus architecture with robust structural steel engineering.',
+      tagline: 'Across Mechanical, Electronic & Material Engineering',
+      description: 'We apply the same rigor across disciplines — sensor-driven robotics, control systems, and polymer and elastomer science — rather than treating them as separate worlds.',
       icon: <Zap className="w-6 h-6 text-amber-600" />
     },
     {
       title: 'Scalability',
-      tagline: 'Modular Machine Architecture',
-      description: 'Developing standardized mechanical and electrical sub-assemblies that scale across varied plant footprints and line integration requirements without starting from scratch.',
+      tagline: 'From Prototype to Production',
+      description: "Standardized design and manufacturing approaches that scale — whether that's a robotic platform moving from concept to fleet, or a component moving from prototype to production volume.",
       icon: <Maximize2 className="w-6 h-6 text-slate-800" />
     }
   ];
@@ -189,7 +189,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100 font-mono text-[10px] text-slate-400 uppercase font-bold tracking-wider">
-                  VERIFIED AT DESIGN REVIEW
+                  PRINCIPLE
                 </div>
               </div>
             ))}

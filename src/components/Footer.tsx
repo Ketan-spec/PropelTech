@@ -85,7 +85,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('solutions')} className="hover:text-amber-400 transition-colors text-left">
+                <button 
+                  onClick={() => {
+                    sessionStorage.setItem('solutions_active_tab', 'materials');
+                    onNavigate('solutions');
+                  }} 
+                  className="hover:text-amber-400 transition-colors text-left"
+                >
                   Industrial Rubber & Polymer Solutions
                 </button>
               </li>

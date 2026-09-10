@@ -124,25 +124,25 @@ export const HomePage: React.FC<HomePageProps> = ({
               Engineering Autonomy, From First Principles.
             </h2>
             <p className="mt-4 text-lg text-slate-600 leading-relaxed font-light">
-              PropelTech designs autonomous mobile robots, automation systems, and aerial platforms for the physical problems of Indian manufacturing and logistics — approached the way hard engineering problems should be: load paths and power budgets worked out before a single line of marketing copy.
+              PropelTech engineers physical solutions to real industrial problems — from autonomous mobile robots and plant automation to precision rubber and polymer components — approached the way hard engineering problems should be: load paths, material science, and real operating conditions worked out before a single line of marketing copy.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 3. CORE CAPABILITIES (AMR & AGV, AUTOMATE, AERIAL) */}
+      {/* 3. CORE CAPABILITIES (AMR & AGV, AUTOMATE, AERIAL, MATERIALS) */}
       <section id="capabilities" className="py-16 md:py-24 bg-[#F9F9F7] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <SectionHeading
             eyebrow="CORE CAPABILITIES"
             title="Engineered Core Capabilities"
-            description="Our technological focus is centered around three fundamental domains: autonomous ground transport, intelligent plant automation, and industrial aerial systems."
+            description="Four engineering domains, one approach: autonomous ground robotics, plant automation, aerial systems, and precision material components."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* Capability 1: AMR & AGV */}
-            <div className="p-8 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
+            <div className="p-7 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
               <div>
                 <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-amber-600 transition-colors">
                   <Truck className="w-6 h-6" />
@@ -150,13 +150,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-1">
                   01 // CAPABILITY
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
+                <h3 className="text-xl font-bold text-slate-900 tracking-tight">
                   AMR & AGV
                 </h3>
-                <p className="mt-1 font-semibold text-sm text-slate-900">
+                <p className="mt-1 font-semibold text-xs text-slate-900">
                   Autonomous ground robots for material transport.
                 </p>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed font-light">
+                <p className="mt-3 text-xs text-slate-600 leading-relaxed font-light">
                   Custom-engineered autonomous mobile robots and AGVs — underride lifting platforms, tow/tug systems, and payload carriers — designed around your actual floor layout, load geometry, and cycle-time targets.
                 </p>
               </div>
@@ -173,7 +173,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Capability 2: AUTOMATE */}
-            <div className="p-8 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
+            <div className="p-7 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
               <div>
                 <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-amber-600 transition-colors">
                   <Cpu className="w-6 h-6" />
@@ -181,13 +181,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-1">
                   02 // CAPABILITY
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
+                <h3 className="text-xl font-bold text-slate-900 tracking-tight">
                   AUTOMATE
                 </h3>
-                <p className="mt-1 font-semibold text-sm text-slate-900">
+                <p className="mt-1 font-semibold text-xs text-slate-900">
                   Controls, fleet software, and plant integration.
                 </p>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed font-light">
+                <p className="mt-3 text-xs text-slate-600 leading-relaxed font-light">
                   Safety-oriented control architecture, fleet management, and integration into WMS/MES/ERP systems — the layer that makes autonomous hardware usable on a live production floor.
                 </p>
               </div>
@@ -204,7 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Capability 3: AERIAL */}
-            <div className="p-8 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
+            <div className="p-7 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
               <div>
                 <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-amber-600 transition-colors">
                   <Plane className="w-6 h-6" />
@@ -212,13 +212,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-1">
                   03 // CAPABILITY
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
+                <h3 className="text-xl font-bold text-slate-900 tracking-tight">
                   AERIAL
                 </h3>
-                <p className="mt-1 font-semibold text-sm text-slate-900">
+                <p className="mt-1 font-semibold text-xs text-slate-900">
                   Drones and UAV systems for inspection & surveillance.
                 </p>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed font-light">
+                <p className="mt-3 text-xs text-slate-600 leading-relaxed font-light">
                   Unmanned aerial platforms engineered for industrial inspection, site mapping, and surveillance applications.
                 </p>
               </div>
@@ -234,11 +234,45 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
+            {/* Capability 4: MATERIALS & COMPONENTS */}
+            <div className="p-7 bg-white border border-slate-200 hover:border-slate-900 transition-all duration-300 flex flex-col justify-between group shadow-xs">
+              <div>
+                <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-amber-600 transition-colors">
+                  <Layers className="w-6 h-6" />
+                </div>
+                <div className="font-mono text-xs text-amber-600 font-bold uppercase tracking-widest mb-1">
+                  04 // CAPABILITY
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+                  MATERIALS & COMPONENTS
+                </h3>
+                <p className="mt-1 font-semibold text-xs text-slate-900">
+                  Precision rubber, sealing, and polymer engineering.
+                </p>
+                <p className="mt-3 text-xs text-slate-600 leading-relaxed font-light">
+                  Custom-engineered rubber, sealing, and polymer components for industrial and pharmaceutical applications — fluid seals, vibration mounts, and material science built over years of manufacturing experience.
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-100">
+                <button
+                  onClick={() => {
+                    sessionStorage.setItem('solutions_active_tab', 'materials');
+                    onNavigate('solutions');
+                  }}
+                  className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-slate-900 group-hover:text-amber-600 transition-colors"
+                >
+                  <span>EXPLORE MATERIALS ENGINEERING</span>
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* 4. APPLICATION SECTORS (Automotive & EV first, Warehousing, Heavy Eng, Defense) */}
+      {/* 4. APPLICATION SECTORS */}
       <section className="py-16 md:py-24 bg-[#F2F2EF] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="mb-12">
@@ -252,11 +286,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               Engineered for Industry.
             </h2>
             <p className="mt-3 text-base text-slate-600 max-w-2xl font-light">
-              Targeting demanding industrial sectors where precision kinematics, safety, and continuous duty cycles are paramount.
+              Serving sectors where precision, safety, and reliability aren't optional.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             
             {/* Sector 1: Automotive & EV Manufacturing */}
             <div className="bg-white border border-slate-200 overflow-hidden flex flex-col justify-between">
@@ -269,7 +303,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-slate-900">
                     Automotive & EV Manufacturing
                   </h3>
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
@@ -290,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-slate-900">
                     Warehousing & Intralogistics
                   </h3>
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
@@ -311,7 +345,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-slate-900">
                     Heavy Engineering & Manufacturing
                   </h3>
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
@@ -332,11 +366,32 @@ export const HomePage: React.FC<HomePageProps> = ({
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-slate-900">
                     Defense & Surveillance
                   </h3>
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
                     Aerial platforms engineered for inspection, mapping, and surveillance applications.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Sector 5: Pharmaceuticals & Medical Devices */}
+            <div className="bg-white border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div className="h-40 w-full overflow-hidden bg-slate-900">
+                  <img 
+                    src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80" 
+                    alt="Pharmaceuticals & Medical Devices"
+                    className="w-full h-full object-cover opacity-85" 
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Pharmaceuticals & Medical Devices
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-light">
+                    Precision elastomeric closures, stoppers, and polymer components for pharmaceutical and medical-device applications.
                   </p>
                 </div>
               </div>
