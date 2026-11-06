@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Page, ProjectItem } from '../types';
 import { Button } from '../components/Button';
 import { SectionHeading } from '../components/SectionHeading';
@@ -22,7 +22,8 @@ import {
   Factory,
   Shield,
   Layers,
-  ArrowUpRight
+  ArrowUpRight,
+  X
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -34,6 +35,26 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onSelectProject
 }) => {
+  const [isBioModalOpen, setIsBioModalOpen] = useState(false);
+
+  // Prevent background scroll and allow Escape key dismissal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsBioModalOpen(false);
+      }
+    };
+    if (isBioModalOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isBioModalOpen]);
   // 500kg-Class Underride Lifting AMR project
   const featuredProject = PROJECTS_DATA.find(p => p.id === 'proj-01') || {
     id: 'proj-01',
@@ -611,7 +632,184 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 7. FINAL CONTACT / CTA */}
+      {/* 7. LEADERSHIP SECTION */}
+      <section className="py-16 md:py-24 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div className="max-w-3xl mb-12">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-[1px] w-6 bg-amber-600 inline-block" />
+              <span className="font-mono text-xs font-bold tracking-[0.2em] text-amber-600 uppercase">
+                LEADERSHIP
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              The People Behind PropelTech.
+            </h2>
+            <p className="mt-3 text-base text-slate-600 max-w-2xl font-light">
+              A founder-led engineering company, backed by three decades of industrial procurement and vendor-development experience.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+            
+            {/* Card 1 (static, not clickable) */}
+            <div className="bg-white border border-slate-200 shadow-xs flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="relative aspect-[4/3] sm:aspect-[1/1] md:aspect-[4/5] w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+                  <img
+                    src="/images/surender-s.jpg"
+                    alt="Surender S"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/assets/aistudio/surender_cd2b5644.jpeg';
+                    }}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                
+                <div className="p-6 sm:p-8">
+                  <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
+                    Surender S
+                  </h3>
+                  <p className="text-sm font-semibold text-slate-700 uppercase tracking-wider mt-1">
+                    Founder
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 2 (clickable) */}
+            <div 
+              role="button"
+              tabIndex={0}
+              aria-label="View biography for Selvanayagam Rajamoni, CEO & Company Advisor"
+              onClick={() => setIsBioModalOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsBioModalOpen(true);
+                }
+              }}
+              className="bg-white border border-slate-200 shadow-xs flex flex-col justify-between overflow-hidden cursor-pointer group hover:border-slate-900 hover:shadow-md transition-all text-left"
+            >
+              <div>
+                <div className="relative aspect-[4/3] sm:aspect-[1/1] md:aspect-[4/5] w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+                  <img
+                    src="/images/selvanayagam-rajamoni.jpg"
+                    alt="Selvanayagam Rajamoni"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/assets/aistudio/Advisor_5b96bbb9.jpeg';
+                    }}
+                    className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-300"
+                  />
+                </div>
+                
+                <div className="p-6 sm:p-8">
+                  <h3 className="text-2xl font-bold text-slate-900 tracking-tight group-hover:text-amber-600 transition-colors">
+                    Selvanayagam Rajamoni
+                  </h3>
+                  <p className="text-sm font-semibold text-slate-700 uppercase tracking-wider mt-1">
+                    CEO & Company Advisor
+                  </p>
+                  <div className="mt-3">
+                    <span className="inline-flex items-center text-xs font-mono font-bold tracking-wider text-amber-600 uppercase group-hover:text-amber-500 transition-colors">
+                      VIEW PROFILE →
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* POPUP MODAL (Card 2 only) */}
+      {isBioModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-xs animate-in fade-in"
+          onClick={() => setIsBioModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="advisor-modal-title"
+        >
+          <div 
+            className="bg-white border border-slate-200 shadow-2xl max-w-2xl w-full relative max-h-[90vh] flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header Bar */}
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 bg-amber-500 rounded-full inline-block" />
+                <span className="font-mono text-xs font-bold tracking-widest text-slate-300 uppercase">
+                  PROPELTECH // LEADERSHIP PROFILE
+                </span>
+              </div>
+              <button 
+                onClick={() => setIsBioModalOpen(false)}
+                className="p-1 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors rounded-xs"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+              
+              {/* Profile Card Header */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-slate-200">
+                <img
+                  src="/images/selvanayagam-rajamoni.jpg"
+                  alt="Selvanayagam Rajamoni"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = '/assets/aistudio/Advisor_5b96bbb9.jpeg';
+                  }}
+                  className="w-20 h-24 sm:w-24 sm:h-28 object-cover object-center border border-slate-300 shadow-xs shrink-0"
+                />
+                <div>
+                  <h3 id="advisor-modal-title" className="text-2xl font-bold text-slate-900 tracking-tight">
+                    Selvanayagam Rajamoni
+                  </h3>
+                  <p className="text-sm font-semibold text-slate-700 uppercase tracking-wider mt-1">
+                    CEO & Company Advisor
+                  </p>
+                </div>
+              </div>
+
+              {/* Bio Text */}
+              <div className="text-sm sm:text-base text-slate-700 leading-relaxed font-light space-y-4">
+                <p>
+                  Selvanayagam Rajamoni brings over three decades of procurement, vendor development, and material-planning leadership from India's defense and public sector manufacturing base. He spent 33+ years at Hindustan Aeronautics Limited (HAL), rising to Deputy General Manager, where he headed Purchase, Vendor Development, Material Planning, and Lean Production. Earlier in his career, he worked at ISRO's Sriharikota facility and the National Aeronautical Laboratory, and served as a Small-Scale Industries Officer with Punjab National Bank, appraising MSME credit and guiding entrepreneurs through bank financing.
+                </p>
+                <p>
+                  He holds deep, hands-on expertise in government e-tendering and vendor registration — including the GeM portal, Indian Railways' IREPS system, GST compliance, and MSME/Udyog Aadhar registration — built through both his PSU career and his post-retirement advisory work with manufacturing MSMEs. He holds a Diploma in Electrical Engineering and is an AMIE graduate in Electronics & Communication Engineering.
+                </p>
+                <p>
+                  At PropelTech, Mr. Rajamoni advises on tendering strategy, vendor and government procurement processes, and compliance.
+                </p>
+              </div>
+
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+              <span className="font-mono text-[11px] text-slate-500">
+                ESC or click outside to close
+              </span>
+              <button 
+                onClick={() => setIsBioModalOpen(false)}
+                className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 8. FINAL CONTACT / CTA */}
       <CTASection 
         headline="Have an Automation or AMR Challenge?"
         body="Whether you're planning autonomous material transport, evaluating an AMR/AGV vendor, or exploring aerial inspection systems, our engineering team is ready to walk through your technical requirements."
